@@ -1,0 +1,27 @@
+{
+  "name": "theme-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Investment Theme Intelligence: emerging investment themes across social and new media, ETF filings and launches, and institutional research.",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "seed:build": "tsx scripts/build-seed.ts",
+    "db:migrate:local": "wrangler d1 migrations apply theme-intelligence --local",
+    "db:migrate:remote": "wrangler d1 migrations apply theme-intelligence --remote",
+    "db:seed:local": "wrangler d1 execute theme-intelligence --local --file seed/themes.sql && wrangler d1 execute theme-intelligence --local --file seed/sample.sql && wrangler d1 execute theme-intelligence --local --file seed/rollup.sql",
+    "db:seed:remote": "wrangler d1 execute theme-intelligence --remote --file seed/themes.sql && wrangler d1 execute theme-intelligence --remote --file seed/sample.sql && wrangler d1 execute theme-intelligence --remote --file seed/rollup.sql",
+    "serve:node": "tsx scripts/node-server.ts",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261211.1",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}
